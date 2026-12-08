@@ -8,13 +8,13 @@ public class Order {
 	private int clientId;
 	private LocalDate date;
 	private float prix;
-	private String status;
+	private OrderStatus status;
 	
 	public Order() {
 		super();
 	}
 	
-	public Order(int id, int clientId, LocalDate date, float prix, String status) {
+	public Order(int id, int clientId, LocalDate date, float prix, OrderStatus status) {
 		super();
 		this.id = id;
 		this.clientId = clientId;
@@ -29,11 +29,11 @@ public class Order {
 	public void setId(int id) {
 		this.id = id;
 	}
-	public String getStatus() {
+	public OrderStatus getStatus() {
 		return status;
 	}
 
-	public void setStatus(String status) {
+	public void setStatus(OrderStatus status) {
 		this.status = status;
 	}
 
