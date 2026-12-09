@@ -5,7 +5,7 @@ public class OrderItem {
 	private int id;
     private int orderId; // Clé étrangère vers Order
     private int itemId;  // ID de l'article dans inventoryManagementMS
-    private int quantite;
+    private int quantity;
     
     public OrderItem() {
     	super();
@@ -16,7 +16,7 @@ public class OrderItem {
 		this.id = id;
 		this.orderId = orderId;
 		this.itemId = itemId;
-		this.quantite = quantite;
+		this.quantity = quantity;
 	}
 
 	public int getId() {
@@ -43,12 +43,12 @@ public class OrderItem {
 		this.itemId = itemId;
 	}
 
-	public int getQuantite() {
-		return quantite;
+	public int getQuantity() {
+		return quantity;
 	}
 
-	public void setQuantite(int quantite) {
-		this.quantite = quantite;
+	public void setQuantite(int quantity) {
+		this.quantity = quantity;
 	}
     
     

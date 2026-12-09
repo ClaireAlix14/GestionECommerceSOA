@@ -7,19 +7,19 @@ public class Order {
 	private int id;
 	private int clientId;
 	private LocalDate date;
-	private float prix;
+	private float price;
 	private OrderStatus status;
 	
 	public Order() {
 		super();
 	}
 	
-	public Order(int id, int clientId, LocalDate date, float prix, OrderStatus status) {
+	public Order(int id, int clientId, LocalDate date, float price, OrderStatus status) {
 		super();
 		this.id = id;
 		this.clientId = clientId;
 		this.date = date;
-		this.prix = prix;
+		this.price = price;
 		this.status = status;
 	}
 	
@@ -49,15 +49,12 @@ public class Order {
 	public void setDate(LocalDate date) {
 		this.date = date;
 	}
-	public float getPrix() {
-		return prix;
+	public float getPrice() {
+		return price;
 	}
-	public void setPrix(float prix) {
-		this.prix = prix;
+	public void setPrix(float price) {
+		this.price = price;
 	}
-	
-
-	
 }
 
 

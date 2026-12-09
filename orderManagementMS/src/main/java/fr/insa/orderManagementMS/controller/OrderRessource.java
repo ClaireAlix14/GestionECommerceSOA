@@ -34,7 +34,7 @@ public class OrderRessource {
 
   
     static {
-        ordersDB.put(1, new Order(1, 1, LocalDate.now(), 14.0f, OrderStatus.PAYEE));
+        ordersDB.put(1, new Order(1, 1, LocalDate.now(), 14.0f, OrderStatus.PAID));
         orderItemsDB.put(1, new OrderItem(1, 1, 101, 2));
         orderItemsDB.put(2, new OrderItem(2, 1, 102, 1));
     }
@@ -59,7 +59,7 @@ public class OrderRessource {
     public List<Order> getPendingOrders() {
         List<Order> pending = new ArrayList<>();
         for (Order o : ordersDB.values()) {
-            if (OrderStatus.EN_ATTENTE_STOCK.equals(o.getStatus())) {
+            if (OrderStatus.PENDING_STOCK.equals(o.getStatus())) {
                 pending.add(o);
             }
         }
@@ -75,7 +75,7 @@ public class OrderRessource {
             newOrder.setDate(LocalDate.now());
         }
         if (newOrder.getStatus() == null) {
-            newOrder.setStatus(OrderStatus.VALIDEE);
+            newOrder.setStatus(OrderStatus.VALIDATED);
         }
 
         ordersDB.put(newOrder.getId(), newOrder);
