@@ -3,10 +3,13 @@ package fr.insa.ecommerceOrchestratorMS.controller;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import fr.insa.ecommerceOrchestratorMS.model.CheckoutRequest;
@@ -43,7 +46,7 @@ public class EcommerceOrchestratorRessource {
         boolean allAvailable = true;
         if (items != null) {
             for (OrderItemDTO item : items) {
-                String checkStockUrl = INVENTORY_URL + item.getItemId() + "/available/" + item.getQuantite();
+                String checkStockUrl = INVENTORY_URL + item.getItemId() + "/available/" + item.getQuantity();
                 Boolean isAvailable = restTemplate.getForObject(checkStockUrl, Boolean.class);
                 
                 if (!Boolean.TRUE.equals(isAvailable)) {
@@ -64,7 +67,7 @@ public class EcommerceOrchestratorRessource {
                 restTemplate.postForObject(ORDER_BASE_URL + "/order-items", item, OrderItemDTO.class);
 
                 if (allAvailable) {
-                    String decreaseUrl = INVENTORY_URL + item.getItemId() + "/decrease/" + item.getQuantite();
+                    String decreaseUrl = INVENTORY_URL + item.getItemId() + "/decrease/" + item.getQuantity();
                     restTemplate.put(decreaseUrl, null);
                 }
             }
