@@ -52,7 +52,7 @@ public class Order {
 	public float getPrice() {
 		return price;
 	}
-	public void setPrix(float price) {
+	public void setPrice(float price) {
 		this.price = price;
 	}
 }

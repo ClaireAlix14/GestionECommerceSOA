@@ -11,7 +11,7 @@ public class OrderItem {
     	super();
     }
     
-    public OrderItem(int id, int orderId, int itemId, int quantite) {
+    public OrderItem(int id, int orderId, int itemId, int quantity) {
 		super();
 		this.id = id;
 		this.orderId = orderId;
@@ -47,7 +47,7 @@ public class OrderItem {
 		return quantity;
 	}
 
-	public void setQuantite(int quantity) {
+	public void setQuantity(int quantity) {
 		this.quantity = quantity;
 	}
     

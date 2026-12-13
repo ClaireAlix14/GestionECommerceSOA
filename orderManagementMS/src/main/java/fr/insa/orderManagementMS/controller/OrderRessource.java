@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
 
 import fr.insa.orderManagementMS.model.Order;
 import fr.insa.orderManagementMS.model.OrderItem;
@@ -34,7 +33,7 @@ public class OrderRessource {
 
 	@GetMapping("/orders/count")
 	public int ordersNumber() {
-		return 1500; 
+		return ordersDB.size(); 
 	}
 	
 	@GetMapping("/orders/{id}")
@@ -62,7 +61,7 @@ public class OrderRessource {
 	
 	// Creer une commande
 	@PostMapping(value = "/orders", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public void createOrder(@RequestBody Order newOrder) {
+	public Order createOrder(@RequestBody Order newOrder) {
 		if (newOrder.getDate() == null) {
             newOrder.setDate(LocalDate.now());
         }
@@ -71,11 +70,13 @@ public class OrderRessource {
         }
 
         ordersDB.put(newOrder.getId(), newOrder);
+        return newOrder;
 	}
 	
 	@PostMapping(value = "/order-items", consumes = MediaType.APPLICATION_JSON_VALUE)
-	public void addOrderItem(@RequestBody OrderItem newItem) {
+	public OrderItem addOrderItem(@RequestBody OrderItem newItem) {
 	    orderItemsDB.put(newItem.getId(), newItem);
+	    return newItem;
 	}
 	
 	// Mettre à jour une commande

@@ -68,7 +68,7 @@ public class InventoryRessource {
     }
 	
 	// (update le stock avec juste un paramètre d'url)
-	@PutMapping(value = "/stocks/{id}/{num}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+	@PutMapping(value = "/stocks/{id}/{num}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Product updateProductStock(@PathVariable int id, @PathVariable int num) {
 		Product product = stocksDB.get(id);
 		product.setQuantity(product.getQuantity() + num);
