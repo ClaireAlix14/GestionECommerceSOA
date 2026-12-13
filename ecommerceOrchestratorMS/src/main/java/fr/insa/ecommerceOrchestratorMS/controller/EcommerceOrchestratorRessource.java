@@ -1,7 +1,19 @@
 package fr.insa.ecommerceOrchestratorMS.controller;
 
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
+
+import fr.insa.ecommerceOrchestratorMS.model.CheckoutRequest;
+import fr.insa.ecommerceOrchestratorMS.model.ClientDTO;
+import fr.insa.ecommerceOrchestratorMS.model.OrderDTO;
+import fr.insa.ecommerceOrchestratorMS.model.OrderItemDTO;
+import fr.insa.ecommerceOrchestratorMS.model.OrderStatus;
 
 @RestController
 public class EcommerceOrchestratorRessource {
@@ -12,4 +24,52 @@ public class EcommerceOrchestratorRessource {
 	private final String CLIENT_URL = "http://localhost:8081/clients/";
     private final String ORDER_BASE_URL = "http://localhost:8082";
     private final String INVENTORY_URL = "http://localhost:8083/stocks/";
+    
+    @PostMapping(value = "/checkout", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> processOrder(@RequestBody CheckoutRequest request) {
+        OrderDTO order = request.getOrder();
+        List<OrderItemDTO> items = request.getItems();
+
+        try {
+            restTemplate.getForObject(CLIENT_URL + order.getClientId(), ClientDTO.class);
+        } catch (HttpClientErrorException.NotFound e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Erreur : Client introuvable (ID = " + order.getClientId() + ")");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body("Erreur : clientManagementMS (port 8081) est inaccessible.");
+        }
+
+        boolean allAvailable = true;
+        if (items != null) {
+            for (OrderItemDTO item : items) {
+                String checkStockUrl = INVENTORY_URL + item.getItemId() + "/available/" + item.getQuantite();
+                Boolean isAvailable = restTemplate.getForObject(checkStockUrl, Boolean.class);
+                
+                if (!Boolean.TRUE.equals(isAvailable)) {
+                    allAvailable = false;
+                }
+            }
+        }
+
+        order.setStatus(allAvailable ? OrderStatus.VALIDATED : OrderStatus.PENDING_STOCK);
+        if (order.getDate() == null) {
+            order.setDate(LocalDate.now());
+        }
+        OrderDTO createdOrder = restTemplate.postForObject(ORDER_BASE_URL + "/orders", order, OrderDTO.class);
+
+        if (items != null && createdOrder != null) {
+            for (OrderItemDTO item : items) {
+                item.setOrderId(createdOrder.getId());
+                restTemplate.postForObject(ORDER_BASE_URL + "/order-items", item, OrderItemDTO.class);
+
+                if (allAvailable) {
+                    String decreaseUrl = INVENTORY_URL + item.getItemId() + "/decrease/" + item.getQuantite();
+                    restTemplate.put(decreaseUrl, null);
+                }
+            }
+        }
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdOrder);
+    }
 }

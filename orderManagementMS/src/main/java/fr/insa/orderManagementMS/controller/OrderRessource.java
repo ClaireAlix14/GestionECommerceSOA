@@ -25,13 +25,6 @@ public class OrderRessource {
 	
     private static Map<Integer, Order> ordersDB = new HashMap<>();
     private static Map<Integer, OrderItem> orderItemsDB = new HashMap<>();
-
-    private RestTemplate restTemplate = new RestTemplate();
-
-    // URLs des autres microservices
-    private final String CLIENT_MS_URL = "http://localhost:8081/clients/";
-    private final String INVENTORY_MS_URL = "http://localhost:8083/stocks/";
-
   
     static {
         ordersDB.put(1, new Order(1, 1, LocalDate.now(), 14.0f, OrderStatus.PAID));
@@ -70,7 +63,6 @@ public class OrderRessource {
 	// Creer une commande
 	@PostMapping(value = "/orders", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public void createOrder(@RequestBody Order newOrder) {
-		restTemplate.getForObject(CLIENT_MS_URL + newOrder.getClientId(), Object.class);
 		if (newOrder.getDate() == null) {
             newOrder.setDate(LocalDate.now());
         }
@@ -79,6 +71,11 @@ public class OrderRessource {
         }
 
         ordersDB.put(newOrder.getId(), newOrder);
+	}
+	
+	@PostMapping(value = "/order-items", consumes = MediaType.APPLICATION_JSON_VALUE)
+	public void addOrderItem(@RequestBody OrderItem newItem) {
+	    orderItemsDB.put(newItem.getId(), newItem);
 	}
 	
 	// Mettre à jour une commande
