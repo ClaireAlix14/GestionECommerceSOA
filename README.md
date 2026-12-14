@@ -2,6 +2,8 @@
 
 ## Architecture
 
+![Architecture](architecture.svg)
+
 Nous avons 3 Micro-services :
 
 - ClientManagementMS, il utilise sa propre BDD et gere les clients. Il permet d'ajouter, de supprimer, de modifier les informations d'un client. Il est accessible depuis le port 8081.
@@ -91,4 +93,4 @@ Corps JSON attendu pour `/checkout` :
 }
 ```
 
-Le prix et le statut de la commande sont recalculés par l'orchestrateur. Une commande est créée avec 
+Le prix et le statut de la commande sont recalculés par l'orchestrateur. Une commande est créée avec le statut `VALIDATED` si tous les produits sont disponibles, sinon avec `PENDING_STOCK`.
